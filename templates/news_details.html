@@ -1,0 +1,16 @@
+{% extends "flatpages/default.html" %}
+
+{% load censor_filters %}
+
+{% block title %}{{ post.title }}{% endblock %}
+
+{% block content %}
+  <article>
+    <h1>{{ post.title }}</h1>
+    <p><strong>Автор:</strong> {{ post.author.username }}</p>
+    <p><small>Дата: {{ post.created_at|date:"d.m.Y H:i" }}</small></p>
+    <hr>
+    <div>{{ post.text|censor|linebreaks }}</div>
+  </article>
+  <p><a href="{% url 'news_list' %}">&larr; Назад к списку новостей</a></p>
+{% endblock %}

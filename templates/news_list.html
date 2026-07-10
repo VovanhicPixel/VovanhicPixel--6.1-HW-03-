@@ -1,0 +1,22 @@
+{% extends "flatpages/default.html" %}
+
+{% load censor_filters %}
+
+{% block title %}Все новости{% endblock %}
+
+{% block content %}
+  <h1>Все новости</h1>
+  <p><strong>Всего новостей: {{ posts|length }}</strong></p>
+  {% if posts %}
+    <ul>
+      {% for post in posts %}
+        <li>
+          <small>({{ post.created_at|date:"d.m.Y" }})</small>
+          <a href="{% url 'news_detail' post.pk %}">{{ post.title|censor|truncatewords:20  }}</a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>Новостей пока нет.</p>
+  {% endif %}
+{% endblock %}
